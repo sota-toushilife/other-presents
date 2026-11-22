@@ -6,95 +6,135 @@
 <title>記事一覧 | @sota_toushilife</title>
 <meta name="robots" content="noindex, nofollow">
 <style>
-:root{--g1:#0284c7;--g2:#38bdf8;--grad:linear-gradient(100deg,#0284c7 0%,#38bdf8 52%,#7dd3fc 100%);--body-bg:#f0f9ff;--card-bg:#fff;--text:#1e293b;--muted:#64748b;--border:#e0f2fe;--radius:14px;--shadow:0 2px 12px rgba(2,132,199,.10);}
+:root{
+  --g1:#0284c7;
+  --g2:#38bdf8;
+  --grad:linear-gradient(100deg,#0284c7 0%,#38bdf8 52%,#7dd3fc 100%);
+  --body-bg:#f0f9ff;
+  --card-bg:#fff;
+  --text:#1e293b;
+  --muted:#64748b;
+  --border:#e0f2fe;
+  --radius:14px;
+  --shadow:0 2px 12px rgba(2,132,199,.10);
+  --shadow-hover:0 6px 20px rgba(2,132,199,.18);
+}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;background:var(--body-bg);color:var(--text);line-height:1.9;font-size:16px}
 a{color:var(--g1);text-decoration:none}
+a:hover{text-decoration:underline}
 img{max-width:100%;height:auto;display:block}
+
+/* ヘッダー（特定商取引法ページと同じ） */
 .site_header{background:#fff;box-shadow:0 2px 8px rgba(2,132,199,.12);position:sticky;top:0;z-index:100}
-.header_inner{display:flex;align-items:center;justify-content:center;max-width:1080px;margin:0 auto;padding:0 16px;height:56px}
+.header_inner{display:flex;align-items:center;justify-content:space-between;max-width:1080px;margin:0 auto;padding:0 16px;height:56px}
 .logo_area{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1rem;color:var(--g1);text-decoration:none}
+.logo_frog{width:42px;height:42px;border-radius:50%;border:2px solid var(--g2)}
 .site_name{line-height:1.2}
 .site_name small{display:block;font-size:.65rem;font-weight:500;color:var(--muted)}
-.page_wrap{max-width:860px;margin:0 auto;padding:28px 16px 60px}
-.page_head{text-align:center;margin-bottom:28px}
+.header_nav{display:flex;gap:8px}
+.header_nav a{font-size:.78rem;font-weight:700;color:var(--g1);padding:5px 10px;border:1.5px solid var(--g2);border-radius:20px;transition:.2s;text-decoration:none}
+.header_nav a:hover{background:var(--g2);color:#fff;text-decoration:none}
+
+/* パンくず */
+.breadcrumb{max-width:1080px;margin:0 auto;padding:10px 16px;font-size:.78rem;color:var(--muted)}
+.breadcrumb a{color:var(--g1)}
+.breadcrumb span{margin:0 6px}
+
+/* ページ本体 */
+.page_wrap{max-width:860px;margin:0 auto;padding:0 16px 60px}
+.page_head{text-align:center;margin-bottom:28px;padding-top:8px}
 .article_cat{display:inline-block;background:var(--grad);color:#fff;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:10px}
 .page_title{font-size:clamp(1.3rem,4vw,1.7rem);font-weight:900;line-height:1.5;color:var(--text);margin-bottom:8px}
 .page_sub{font-size:.85rem;color:var(--muted)}
-.article_list{display:flex;flex-direction:column;gap:14px}
-.article_card{display:block;background:var(--card-bg);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;transition:.2s;border:1.5px solid transparent}
-.article_card:hover{border-color:var(--g2);transform:translateY(-1px)}
-.card_inner{display:flex;align-items:center;gap:0}
-.card_thumb{flex-shrink:0;width:120px;height:90px;overflow:hidden;background:#e0f2fe}
-.card_thumb img{width:100%;height:100%;object-fit:cover}
-.card_text{flex:1;min-width:0;padding:14px 16px}
-.card_num{display:inline-block;font-size:.68rem;font-weight:800;color:#fff;background:var(--grad);padding:2px 9px;border-radius:20px;margin-bottom:6px}
-.card_title{font-size:.9rem;font-weight:800;color:var(--text);line-height:1.5}
-.card_arrow{flex-shrink:0;color:var(--g2);font-size:1.3rem;font-weight:700;padding-right:14px}
-.note_box{background:#f8fafc;border:1.5px solid var(--border);border-radius:var(--radius);padding:16px 20px;margin-top:32px;font-size:.78rem;color:var(--muted);line-height:1.8}
-.site_footer{background:var(--grad);color:#fff;padding:24px 16px;text-align:center}
-.footer_copy{font-size:.72rem;opacity:.7}
-@media(max-width:420px){.card_thumb{width:96px;height:72px}.card_title{font-size:.85rem}}
+
+/* カードグリッド（縦型・2列） */
+.article_grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:480px){.article_grid{grid-template-columns:1fr}}
+
+/* カード（縦型：サムネどーん＋タイトル） */
+.article_card{display:block;background:var(--card-bg);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;transition:.2s;border:1.5px solid transparent;text-decoration:none}
+.article_card:hover{border-color:var(--g2);transform:translateY(-3px);box-shadow:var(--shadow-hover);text-decoration:none}
+.card_thumb{position:relative;width:100%;padding-top:56.25%;overflow:hidden;background:#e0f2fe}
+.card_thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.article_card:hover .card_thumb img{transform:scale(1.07)}
+.card_body{padding:12px 14px 16px}
+.card_num{display:inline-block;font-size:.68rem;font-weight:800;color:#fff;background:var(--grad);padding:2px 9px;border-radius:20px;margin-bottom:7px}
+.card_title{font-size:.88rem;font-weight:800;color:var(--text);line-height:1.5}
+
+/* フッター（特定商取引法ページと同じ） */
+.site_footer{background:var(--grad);color:#fff;padding:32px 16px}
+.footer_inner{max-width:1080px;margin:0 auto}
+.footer_nav{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+.footer_nav a{color:rgba(255,255,255,.85);font-size:.82rem;text-decoration:none}
+.footer_nav a:hover{color:#fff;text-decoration:underline}
+.footer_copy{text-align:center;font-size:.72rem;opacity:.7}
 </style>
 </head>
 <body>
+
 <header class="site_header">
   <div class="header_inner">
-    <div class="logo_area"><div class="site_name">そうたブログ <small>NISAをもっと身近に。</small></div></div>
+    <a href="index.html" class="logo_area">
+      <img class="logo_frog" src="sota-icon.png" alt="そうた" onerror="this.style.display='none'">
+      <div class="site_name">そうたブログ <small>NISAをもっと身近に。</small></div>
+    </a>
+    <nav class="header_nav">
+      <a href="index.html">記事一覧</a>
+      <a href="https://lin.ee/tXRnQHW" target="_blank" rel="noopener">LINE登録</a>
+    </nav>
   </div>
 </header>
+
+<div class="breadcrumb">
+  <a href="index.html">ホーム</a><span>›</span>ご案内記事まとめ
+</div>
+
 <div class="page_wrap">
   <div class="page_head">
     <span class="article_cat">記事一覧</span>
     <h1 class="page_title">ご案内記事まとめ</h1>
     <p class="page_sub">公式LINE配信でご案内している記事の一覧です。タップするとそれぞれの記事に移動します。</p>
   </div>
-  <div class="article_list">
+
+  <div class="article_grid">
     <a class="article_card" href="https://note.com/preview/n5d43beafa68c?prev_access_key=3bf9fa30c59fe49b6efc74056e6e16a8" target="_blank" rel="noopener">
-      <div class="card_inner">
-        <div class="card_thumb"><img src="https://assets.st-note.com/production/uploads/images/333035160/rectangle_large_type_2_70a34f1c19865e5ed82c6401836e60d0.png?width=400" alt=""></div>
-        <div class="card_text"><span class="card_num">1</span><div class="card_title">〇〇するだけで人生は大きく変わる！！</div></div>
-        <div class="card_arrow">›</div>
-      </div>
+      <div class="card_thumb"><img src="https://assets.st-note.com/production/uploads/images/333035160/rectangle_large_type_2_70a34f1c19865e5ed82c6401836e60d0.png?width=400" alt=""></div>
+      <div class="card_body"><span class="card_num">1</span><div class="card_title">〇〇するだけで人生は大きく変わる！！</div></div>
     </a>
     <a class="article_card" href="https://note.com/preview/n5e273582b50f?prev_access_key=20672d14ba9a65142586ba369fbd67a4" target="_blank" rel="noopener">
-      <div class="card_inner">
-        <div class="card_thumb"><img src="https://assets.st-note.com/production/uploads/images/333035185/rectangle_large_type_2_8c123873ff28976161fe167422194d76.png?width=400" alt=""></div>
-        <div class="card_text"><span class="card_num">2</span><div class="card_title">あなたは自己投資してますか？？</div></div>
-        <div class="card_arrow">›</div>
-      </div>
+      <div class="card_thumb"><img src="https://assets.st-note.com/production/uploads/images/333035185/rectangle_large_type_2_8c123873ff28976161fe167422194d76.png?width=400" alt=""></div>
+      <div class="card_body"><span class="card_num">2</span><div class="card_title">あなたは自己投資してますか？？</div></div>
     </a>
     <a class="article_card" href="https://note.com/preview/n7fae298642e3?prev_access_key=f05d26387a25739e856e0b5c0f4d2b9a" target="_blank" rel="noopener">
-      <div class="card_inner">
-        <div class="card_thumb"><img src="https://assets.st-note.com/production/uploads/images/333035215/rectangle_large_type_2_e30953ab3ae545b6e17642ec4ef80921.png?width=400" alt=""></div>
-        <div class="card_text"><span class="card_num">3</span><div class="card_title">最短最速で資産を増やす方法</div></div>
-        <div class="card_arrow">›</div>
-      </div>
+      <div class="card_thumb"><img src="https://assets.st-note.com/production/uploads/images/333035215/rectangle_large_type_2_e30953ab3ae545b6e17642ec4ef80921.png?width=400" alt=""></div>
+      <div class="card_body"><span class="card_num">3</span><div class="card_title">最短最速で資産を増やす方法</div></div>
     </a>
     <a class="article_card" href="https://note.com/preview/n23e49d987175?prev_access_key=78c874e6ddabe583c5c826908ffcb907" target="_blank" rel="noopener">
-      <div class="card_inner">
-        <div class="card_thumb"><img src="https://assets.st-note.com/production/uploads/images/334182512/rectangle_large_type_2_b7e283247ce57179164d09f2e39ef80c.png?width=400" alt=""></div>
-        <div class="card_text"><span class="card_num">4</span><div class="card_title">9割がハマる「節約・貯金だけでは人生が詰む」本当の理由</div></div>
-        <div class="card_arrow">›</div>
-      </div>
+      <div class="card_thumb"><img src="https://assets.st-note.com/production/uploads/images/334182512/rectangle_large_type_2_b7e283247ce57179164d09f2e39ef80c.png?width=400" alt=""></div>
+      <div class="card_body"><span class="card_num">4</span><div class="card_title">9割がハマる「節約・貯金だけでは人生が詰む」本当の理由</div></div>
     </a>
     <a class="article_card" href="https://note.com/preview/n39f2332580a3?prev_access_key=7487965ff6d9e4eee0f6dada61b214bd" target="_blank" rel="noopener">
-      <div class="card_inner">
-        <div class="card_thumb"><img src="https://assets.st-note.com/production/uploads/images/334182594/rectangle_large_type_2_b26965405758247b63f3aad186684b9d.png?width=400" alt=""></div>
-        <div class="card_text"><span class="card_num">5</span><div class="card_title">知らないと資産が増えない。本当の原因と解決策！</div></div>
-        <div class="card_arrow">›</div>
-      </div>
+      <div class="card_thumb"><img src="https://assets.st-note.com/production/uploads/images/334182594/rectangle_large_type_2_b26965405758247b63f3aad186684b9d.png?width=400" alt=""></div>
+      <div class="card_body"><span class="card_num">5</span><div class="card_title">知らないと資産が増えない。本当の原因と解決策！</div></div>
     </a>
     <a class="article_card" href="https://note.com/preview/n431385cb1740?prev_access_key=bb0d257426cc489483d3ce8d1f7d03c5" target="_blank" rel="noopener">
-      <div class="card_inner">
-        <div class="card_thumb"><img src="https://assets.st-note.com/production/uploads/images/334182643/rectangle_large_type_2_7a9810777375b039a83c9d700b7e44dc.png?width=400" alt=""></div>
-        <div class="card_text"><span class="card_num">6</span><div class="card_title">僕が資産形成で人生を変えた経緯を全てお話しします。</div></div>
-        <div class="card_arrow">›</div>
-      </div>
+      <div class="card_thumb"><img src="https://assets.st-note.com/production/uploads/images/334182643/rectangle_large_type_2_7a9810777375b039a83c9d700b7e44dc.png?width=400" alt=""></div>
+      <div class="card_body"><span class="card_num">6</span><div class="card_title">僕が資産形成で人生を変えた経緯を全てお話しします。</div></div>
     </a>
   </div>
-  <div class="note_box">本ページは公式LINE配信を通じてご案内している方専用のページです。</div>
 </div>
-<footer class="site_footer"><p class="footer_copy">© 2026 sota_toushilife. All rights reserved.</p></footer>
+
+<footer class="site_footer">
+  <div class="footer_inner">
+    <nav class="footer_nav">
+      <a href="index.html">記事一覧</a>
+      <a href="https://lin.ee/tXRnQHW" target="_blank" rel="noopener">公式LINE</a>
+      <a href="https://www.instagram.com/sota_toushilife/" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+    <p class="footer_copy">© 2026 sota_toushilife. All rights reserved.</p>
+  </div>
+</footer>
+
 </body>
 </html>
